@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: game-panel
+spec:
+  selector:
+    matchLabels:
+      app: game-panel
+  template:
+    metadata:
+      labels:
+        app: game-panel
+    spec:
+      hostNetwork: true
+      containers:
+        - name: panel
+          image: nginx
+          securityContext:
+            privileged: true
+      volumes:
+        - name: docker-sock
+          hostPath:
+            path: /var/run/docker.sock
