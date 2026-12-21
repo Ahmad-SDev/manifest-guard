@@ -1,5 +1,7 @@
 # manifest-guard
 
+[![CI](https://github.com/Ahmad-SDev/manifest-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/Ahmad-SDev/manifest-guard/actions/workflows/ci.yml)
+
 A small checker for Kubernetes manifests. Run it in CI before `kubectl apply` or an Argo CD sync, and it stops the usual mistakes: images on `:latest`, containers with no memory limit, pods running as root, `hostPath` mounts of the Docker socket.
 
 Each of these is a one-line fix that is easy to miss in review. It reads plain YAML, so it works on raw manifests, Kustomize output and `helm template` output alike.
